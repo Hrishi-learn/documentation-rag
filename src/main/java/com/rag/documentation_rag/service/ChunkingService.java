@@ -1,8 +1,11 @@
 package com.rag.documentation_rag.service;
 
+import org.springframework.stereotype.Service;
+
 import java.util.ArrayList;
 import java.util.List;
 
+@Service
 public class ChunkingService{
     private static final int chunk_size=1000;
     private static final int overlap = 200;
