@@ -9,6 +9,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/embedding")
@@ -16,8 +18,8 @@ public class OllamaEmbeddingTestController {
     private final OllamaEmbeddingService ollamaEmbeddingService;
 
     @PostMapping("/")
-    public ResponseEntity<OllamaEmbeddingResponse> embedding(@RequestParam("text")String text){
-        OllamaEmbeddingResponse response = ollamaEmbeddingService.embeddingService(text);
+    public ResponseEntity<OllamaEmbeddingResponse> embedding(@RequestParam("text")List<String>texts){
+        OllamaEmbeddingResponse response = ollamaEmbeddingService.embeddingService(texts);
 
         return ResponseEntity.ok(response);
     }

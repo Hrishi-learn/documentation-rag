@@ -13,12 +13,10 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class OllamaEmbeddingService {
-    private final ChunkingService chunkingService;
     private static final String model = "nomic-embed-text";
     private final RestClient restClient;
 
-    public OllamaEmbeddingResponse embeddingService(String text){
-        List<String> chunks = chunkingService.getChunks(text);
+    public OllamaEmbeddingResponse embeddingService(List<String> chunks){
         List<String>modifiedChunks = new ArrayList<>();
 
         for(String chunk: chunks){

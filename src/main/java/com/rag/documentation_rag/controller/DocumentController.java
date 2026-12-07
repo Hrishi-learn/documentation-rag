@@ -22,7 +22,7 @@ public class DocumentController {
     consumes = MediaType.MULTIPART_FORM_DATA_VALUE
     )
     public ResponseEntity<DocumentResponse> upload(@RequestParam("file")MultipartFile file){
-        DocumentResponse documentResponse = documentIngestionService.fetchDetails(file);
+        DocumentResponse documentResponse = documentIngestionService.ingest(file);
 
         return ResponseEntity.ok(documentResponse);
     }
